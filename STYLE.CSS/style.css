@@ -1,0 +1,240 @@
+:root {
+    --color-happy: #f70000;
+    --color-happy-dark: #ff0000;
+    --color-sad: rgb(0, 102, 255);
+    --color-sad-dark: #0051ff;
+    --active-primary: var(--color-happy);
+    --active-dark: var(--color-happy-dark);
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, rgb(15, 15, 15) 0%, hsl(221, 81%, 70%) 100%);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    transition: background 0.8s ease;
+}
+
+.transition-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 10000;
+    display: none;
+    background: #000;
+}
+
+.main-container {
+    text-align: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.face-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.bridge-text {
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--active-dark);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.bridge-text span { font-size: 0.8rem; opacity: 0.7; font-weight: 400; }
+
+.eye-socket {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border: 6px solid #fff;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.5s ease;
+}
+
+.eye-socket:hover { transform: scale(1.08); }
+
+.eye-white {
+    width: 100%; height: 100%;
+    border-radius: 50%; position: relative;
+    overflow: hidden; 
+    background: radial-gradient(circle, #ffffff 60%, #f0f0f0 100%);
+    transition: background 1.5s ease; /* Transition for red eyes */
+}
+
+/* Red Eyes State */
+.sad-eyes .eye-white {
+    background: radial-gradient(circle, #ffccd5 20%, #ff4d6d 100%);
+}
+
+.pupil {
+    width: 60px; height: 60px;
+    background: #1a1a1a; border-radius: 50%;
+    color: #fff; display: flex;
+    justify-content: center; align-items: center;
+    font-weight: 800; font-size: 14px;
+    position: absolute; left: calc(50% - 30px); top: calc(50% - 30px);
+    pointer-events: none; transition: transform 0.1s ease-out;
+}
+
+.tear {
+    position: absolute;
+    top: 60%; 
+    width: 12px;
+    height: 18px;
+    background: #4a90e2;
+    border-radius: 0 100% 50% 50% / 0 50% 50% 100%;
+    transform: rotate(45deg);
+    z-index: 100;
+    pointer-events: none;
+    animation: tearFall 1.5s linear forwards;
+}
+
+@keyframes tearFall {
+    0% { transform: translateY(0) rotate(45deg) scale(0.5); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(200px) rotate(45deg) scale(1.2); opacity: 0; }
+}
+
+.mouth-text {
+    font-size: 44px; font-weight: 900;
+    fill: var(--active-primary); text-transform: uppercase;
+    transition: fill 0.5s ease;
+}
+
+#mouthPath { transition: d 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+
+.sad-mode { --active-primary: var(--color-sad); --active-dark: var(--color-sad-dark); }
+.sad-mode .eye-socket { border-color: var(--color-sad); }
+
+.shake { animation: shiver 0.5s infinite linear; }
+
+@keyframes shiver {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-2px, 2px); }
+    75% { transform: translate(2px, -2px); }
+}
+
+.floating-emoji {
+    position: absolute; pointer-events: none; z-index: 1000;
+    animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0); opacity: 0; }
+    20% { transform: translateY(-10vh) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+
+/* =========================================
+   RESPONSIVENESS: DESKTOP TO WATCH
+   ========================================= */
+
+/* Tablets and Small Laptops */
+@media (max-width: 768px) {
+    .face-layout {
+        gap: 30px;
+    }
+    .eye-socket {
+        width: 120px;
+        height: 120px;
+    }
+    .pupil {
+        width: 50px;
+        height: 50px;
+    }
+    .bridge-text {
+        font-size: 1rem;
+    }
+    svg {
+        width: 300px; /* Scale down the mouth SVG */
+    }
+}
+
+/* Mobile Phones (Portrait) */
+@media (max-width: 480px) {
+    .face-layout {
+        gap: 15px;
+    }
+    .eye-socket {
+        width: 90px;
+        height: 90px;
+        border-width: 4px;
+    }
+    .pupil {
+        width: 40px;
+        height: 40px;
+        font-size: 10px;
+    }
+    .bridge-text {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+    svg {
+        width: 240px;
+    }
+    .mouth-text {
+        font-size: 32px;
+    }
+}
+
+/* Smartwatches & Ultra Small Devices (< 280px) */
+@media (max-width: 280px) {
+    .face-layout {
+        gap: 8px;
+    }
+    .eye-socket {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+    }
+    .pupil {
+        width: 25px;
+        height: 25px;
+        font-size: 8px;
+    }
+    .bridge-text {
+        font-size: 0.6rem;
+    }
+    .bridge-text span {
+        display: none; /* Hide subtext on tiny screens */
+    }
+    svg {
+        width: 160px;
+    }
+    .mouth-text {
+        font-size: 22px;
+    }
+    .tear {
+        width: 6px;
+        height: 10px;
+    }
+}
+
+/* Landscape mode fix for short screens */
+@media (max-height: 450px) and (orientation: landscape) {
+    .main-container {
+        transform: scale(0.65); /* Shrink the whole face to fit height */
+    }
+    .text-header {
+        display: none; /* Hide header text to save space */
+    }
+}

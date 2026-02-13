@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Valentine</title>
+    <link rel="stylesheet" href="./STYLE.CSS/style.css">
+</head>
+<body>
+
+
+    <div class="main-container" id="wrapper">
+        <div class="face-layout">
+            <div class="eye-socket" onclick="handleYes()">
+                <div class="eye-white"><div class="pupil">YES</div></div>
+            </div>
+            <div class="bridge-text">Will you<br><span>be my</span></div>
+            <div class="eye-socket" onclick="handleNo()">
+                <div class="eye-white"><div class="pupil">NO</div></div>
+            </div>
+        </div>
+
+        <div class="mouth-zone">
+            <svg viewBox="0 0 400 150" class="smile-svg">
+                <path id="mouthPath" d="M 50,80 Q 200,80 350,80" fill="transparent" />
+                <text class="mouth-text">
+                    <textPath href="#mouthPath" startOffset="50%" text-anchor="middle">VALENTINE?</textPath>
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <script src="./BAMJAVA/script.js"></script>
+</body>
+</html>

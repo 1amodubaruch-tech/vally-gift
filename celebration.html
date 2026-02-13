@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./STYLE.CSS/celebration.css">
+</head>
+<body>
+
+    <div id="heart-bg"></div>
+
+    <div class="text-header">
+        <div id="swipe-instruction" class="instruction-text visible">Swipe the envelope to the left...</div>
+        
+        <div id="korean-movie-text" class="instruction-text hidden">
+            I know how much you love Korean movies... <br>
+            <span>here is something to distract you from the day.</span>
+        </div>
+
+        <div id="certified-text" class="instruction-text hidden">
+            You are a certified Koreanite! 😉🇰🇷✨
+            GO BACK YOUR COUNTRY. DEY GO!!....
+        </div>
+
+        <div id="expression-text" class="instruction-text hidden">Which of my expressions do you love the most?</div>
+    </div>
+
+    <div class="stage">
+        
+        <div class="game-container" id="gameContainer">
+            <p id="gameProgress" style="font-size: 0.8rem; color: #888; font-family: 'Playfair Display', serif;">Question 1 of 5</p>
+            <p class="game-prompt" id="gamePrompt">Who is this? ❤️</p>
+            <img src="images/1409559.jpg" class="celeb-img" id="celebImg" alt="Korean Celebrity">
+            <input type="text" id="celebInput" class="celeb-input" placeholder="Type name here...">
+        </div>
+
+        <div class="emoji-layer" id="emojiLayer">
+            <a href="https://9jarocks.net/videodownload/decibel-2022-korean-id236674.html" target="_blank" class="emoji-item">😊</a>
+            <a href="https://9jarocks.net/videodownload/vincenzo-season-1-episode-1-8-korean-drama-id163721.html" target="_blank" class="emoji-item">😜</a>
+            <a href="https://9jarocks.net/videodownload/its-okay-to-not-be-okay-season-1-episode-1-6-korean-series-id144607.html" target="_blank" class="emoji-item">😍</a>
+            <a href="https://www.9jarocks.net/videodownload/love-untangled-2025-korean-movie-id346677.html" target="_blank" class="emoji-item">😏</a> 
+            <a href="https://9jarocks.net/videodownload/train-to-busan-2016-korean-id147901.html" target="_blank" class="emoji-item">😠</a> 
+            <a href="https://www.9jarocks.net/videodownload/handsome-guys-2024-korean-movie-id342779.html" target="_blank" class="emoji-item">😎</a>
+            <a href="https://www.9jarocks.net/videodownload/the-ghost-game-2025-korean-id358190.html" target="_blank" class="emoji-item">😇</a>
+        </div>
+
+        <div class="envelope-wrapper" id="envWrapper" onclick="handleEnvelopeClick(this)">
+            <div class="heart-seal">❤️</div>
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="card">
+                    <div class="letter-content">
+                        <h2>My Dearest Valentine,</h2>
+                        <p>I wanted to take a moment to tell you just how incredibly sweet you are. From the way you smile to the quiet moments we share, you have a way of making everything feel brighter and more meaningful. You are a constant reminder of the beauty in this world, and I feel so lucky to have you by my side.</p>
+                        
+                        <p>I want us to truly make this work—to build something strong, honest, and lasting. Life isn't always a smooth path, but I am committed to navigating every high and low with you. I want us to grow together, to learn from each other, and to keep choosing each other every single day.</p>
+                        
+                        <p>But regardless of where the road leads or what challenges we face, please know this: we are two parts of a whole that should never dissolve. Some bonds are written in the stars, and ours is one I will protect forever. You aren't just a part of my life; you are the heart of it.</p>
+                        
+                        <p>You deserve the very best, and I promise to spend my days trying to give that to you. Thank you for being exactly who you are—sweet, kind, and utterly irreplaceable.</p>
+                    </div>
+
+                    <div class="card-interaction">
+                        <div class="interaction-emojis">
+                            <a href="https://www.instagram.com/reel/DRMPOzhkn0l/?igsh=MjRtcDUxYTdvYjZ2" target="_blank" class="subtle-link">
+                                🌎
+                            </a>
+                            <a href="https://wa.me/+2349046300971?text=Thank%20you%20I%20love%20it!❤️%20on%20a%20scale%20of%201-10%20" target="_blank" class="subtle-link">
+                                🖤
+                            </a>
+                        </div>
+                        <span class="pick-one-text">Since I cannot give you the world, I will code it.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="backBtn" class="back-button" onclick="resetEnvelope()">← Back to Letter</button>
+
+    <script src="./BAMJAVA/celebration.js"></script>
+</body>
+</html>
+

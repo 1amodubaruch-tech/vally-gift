@@ -1,0 +1,378 @@
+/* =========================================
+   1. GLOBAL STYLES & RESET
+   ========================================= */
+:root {
+    --env-color: #f08080;   /* Envelope exterior */
+    --env-front: #ff9999;   /* Inner pocket front */
+    --env-sides: #ffb3b3;   /* Inner pocket sides */
+    --text-color: #c9184a;  /* Theme text color */
+    
+    /* Responsive Math Variables */
+    --env-w: 300px;
+    --env-h: 200px;
+    --half-w: 150px;
+    --tri-h: 100px;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    perspective: 1500px;
+}
+
+/* =========================================
+   2. HEADER TEXT & INSTRUCTIONS
+   ========================================= */
+.text-header {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.instruction-text {
+    position: absolute;
+    font-size: 1.8rem;
+    color: var(--text-color);
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    width: 90%;
+    pointer-events: none;
+}
+
+.instruction-text.visible { opacity: 1; display: block !important; }
+.instruction-text.hidden { display: none !important; }
+
+/* Korean movie text styling */
+#korean-movie-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    width: 90%;
+}
+
+#korean-movie-text span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    display: block;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.slow-reveal {
+    display: block !important;
+    opacity: 1 !important;
+    animation: gentleFloat 4s infinite ease-in-out;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* =========================================
+   3. THE STAGE & EMOJI LAYER
+   ========================================= */
+.stage {
+    position: relative;
+    width: var(--env-w);
+    height: var(--env-h);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.emoji-layer {
+    position: absolute;
+    display: flex;
+    gap: 15px;
+    opacity: 0;
+    z-index: 1; 
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 90vw;
+}
+
+.emoji-item {
+    font-size: 3rem;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+.emoji-item:hover { transform: scale(1.4) rotate(10deg); }
+
+/* =========================================
+   NEW: CELEBRITY GAME STYLES (Integrated)
+   ========================================= */
+.game-container {
+    position: absolute;
+    display: none; /* Controlled by JS */
+    flex-direction: column;
+    align-items: center;
+    z-index: 15;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(20px);
+}
+
+.game-prompt {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.celeb-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom: 12px;
+}
+
+.celeb-input {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid var(--env-front);
+    outline: none;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    width: 170px;
+    transition: 0.3s;
+}
+
+.celeb-input:focus { 
+    border-color: var(--text-color);
+    box-shadow: 0 0 10px rgba(201, 24, 74, 0.1);
+}
+
+.correct-flash {
+    animation: successPulse 0.6s ease forwards;
+}
+
+@keyframes successPulse {
+    50% { transform: scale(1.1); color: #2ecc71; border-color: #2ecc71; }
+}
+
+/* =========================================
+   4. ENVELOPE & WRAPPER
+   ========================================= */
+.envelope-wrapper {
+    position: absolute;
+    width: var(--env-w);
+    height: var(--env-h);
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope {
+    position: relative; 
+    width: 100%; height: 100%;
+    background: var(--env-color);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    z-index: 5;
+}
+
+/* =========================================
+   5. THE SCROLLABLE CARD & LETTER
+   ========================================= */
+.card {
+    position: absolute; 
+    top: 0; left: 10px;
+    width: calc(var(--env-w) - 20px);
+    height: calc(var(--env-h) - 20px);
+    background: white;
+    padding: 15px; 
+    box-sizing: border-box;
+    transition: transform 0.8s ease, z-index 0s 0.3s;
+    z-index: 1;
+    display: flex; 
+    flex-direction: column; 
+}
+
+.letter-content {
+    overflow-y: auto;
+    padding-right: 5px;
+    flex-grow: 1;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.letter-content h2 { 
+    font-family: 'Dancing Script', cursive; 
+    color: var(--text-color); 
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.letter-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #444;
+    margin-bottom: 12px;
+}
+
+.letter-content::-webkit-scrollbar { width: 4px; }
+.letter-content::-webkit-scrollbar-thumb { 
+    background: var(--env-front); 
+    border-radius: 10px; 
+}
+
+/* =========================================
+   6. INTERACTION & POCKETS
+   ========================================= */
+.card-interaction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid #f9f9f9;
+    padding-top: 8px;
+    background: white;
+}
+
+.interaction-emojis { display: flex; gap: 20px; margin-bottom: 4px; }
+
+.subtle-link {
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease;
+}
+.subtle-link:hover { transform: scale(1.2); }
+
+.pick-one-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.8rem;
+    color: var(--text-color);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.envelope::before {
+    content: ''; position: absolute; z-index: 4;
+    border-left: var(--half-w) solid transparent;
+    border-right: var(--half-w) solid transparent;
+    border-bottom: var(--tri-h) solid var(--env-front);
+    bottom: 0;
+}
+
+.envelope::after {
+    content: ''; position: absolute; z-index: 4;
+    border-left: var(--half-w) solid var(--env-sides);
+    border-right: var(--half-w) solid var(--env-sides);
+    border-top: var(--tri-h) solid transparent;
+    bottom: 0;
+}
+
+.flap {
+    position: absolute; top: 0; 
+    border-left: var(--half-w) solid transparent;
+    border-right: var(--half-w) solid transparent; 
+    border-top: var(--tri-h) solid var(--env-color);
+    transform-origin: top; 
+    transition: transform 0.4s ease; 
+    z-index: 6; 
+}
+
+.heart-seal {
+    position: absolute; top: -15px; left: 50%; 
+    transform: translateX(-50%);
+    z-index: 11; font-size: 2rem; 
+    transition: opacity 0.3s;
+}
+
+/* =========================================
+   7. INTERACTIVE STATES
+   ========================================= */
+.open .flap { transform: rotateX(180deg); z-index: 1; }
+.open .card { 
+    transform: translateY(-130px); 
+    z-index: 7; 
+    height: 320px !important; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+}
+.open .heart-seal { opacity: 0; }
+.swiped-left { transform: translateX(-150vw) rotate(-20deg) !important; }
+
+.back-button {
+    position: fixed; bottom: 40px;
+    padding: 12px 25px;
+    background: var(--text-color);
+    color: white; border: none;
+    border-radius: 30px;
+    font-family: 'Playfair Display', serif;
+    font-weight: bold; cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 100;
+}
+.back-button.visible { opacity: 1; pointer-events: auto; }
+
+/* =========================================
+   8. DECORATIONS
+   ========================================= */
+.confetti { 
+    position: fixed; width: 12px; height: 12px; 
+    z-index: 1000; pointer-events: none; 
+    border-radius: 2px;
+}
+
+.bg-heart { 
+    position: absolute; color: rgba(201, 24, 74, 0.1); 
+    pointer-events: none; z-index: -1; 
+    animation: float 10s infinite linear; 
+}
+
+@keyframes float { 
+    0% { transform: translateY(110vh); } 
+    100% { transform: translateY(-10vh) rotate(360deg); } 
+}
+
+/* =========================================
+   9. RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+    :root { --env-w: 260px; --env-h: 180px; --half-w: 130px; --tri-h: 90px; }
+    .instruction-text { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    :root { --env-w: 220px; --env-h: 150px; --half-w: 110px; --tri-h: 75px; }
+    .instruction-text { font-size: 1.2rem; top: 15%; }
+    .card h2 { font-size: 1.3rem; }
+    .celeb-img { width: 110px; height: 110px; }
+}
+
+.envelope-wrapper, .stage, .envelope {
+    width: var(--env-w) !important;
+    height: var(--env-h) !important;
+}
+
+@media (max-height: 400px) {
+    .text-header { top: 2%; }
+    .stage { transform: scale(0.7); }
+}
+
